@@ -54,3 +54,31 @@ function addMove() {
     )
 
 }
+
+// Adding the recent game to openings
+function fillRecentGameToOpening() {
+    //console.log("Adding recent game to openings")
+    var db = LocalStorage.openDatabaseSync("ChessDB", "1.0", "Chess database", 1000000);
+    db.transaction(
+                function(tx) {
+                    tx.executeSql('CREATE TABLE IF NOT EXISTS Recentmoves(stockwhite TEXT, stockblack TEXT, pgnwhite TEXT, pgnblack TEXT, comment TEXT)');
+                    var rs = tx.executeSql('SELECT * FROM Recentmoves');
+                    var movetemp = ""
+                    for(var j = 7; j < rs.rows.length; j++) {
+                        //if (printlogs) {
+                            movetemp = movetemp + rs.rows.item(j).stockwhite + rs.rows.item(j).stockblack
+                            if (printlogs) {console.log(j, rs.rows.length, rs.rows.item(j).stockwhite, rs.rows.item(j).stockblack, movetemp)}
+                        //}
+                    }
+                    if (movetemp.slice(movetemp.length-1, movetemp.length) == " "){
+                        openingGameMoves = movetemp.slice(0,movetemp.length-1);
+                        if (printlogs) {console.log("Movetemp repaired")}
+                    }
+                    else {
+                        openingGameMoves = movetemp;
+                        if (printlogs) {console.log("Movetemp as is")}
+                    }
+
+                }
+                )
+}

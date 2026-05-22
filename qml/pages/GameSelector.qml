@@ -52,7 +52,15 @@ Page {
             }
             onClicked: {
                 openingGame = iidee;
-                openingGameMoves = moves
+                //openingGameMoves = moves
+                if (moves.slice(moves.length-1, moves.length) == " "){
+                    openingGameMoves = moves.slice(0,moves.length-1);
+                    if (printlogs) {console.log("Listix repaired")}
+                }
+                else {
+                    openingGameMoves = moves;
+                    if (printlogs) {console.log("Listix as is")}
+                }
                 pageStack.pop();
             }
         }

@@ -5,11 +5,19 @@
 # Add newest entries to the top of the list.
 # Separate entries from eachother with a blank line.
 
+* Mon Nov 30 2026 Riku Lahtinen <rikul.lajolla@kiu.as> 1.0.0
+- Clock view fine tuning by adding settings icon
+- Possibility to use recent game as an opening
+- German translation update by Nit
+- Dutch translation update by Heimen Stoffels
+- Fixed a bug in an opening E80
+
 * Tue Apr 21 2026 Riku Lahtinen <rikul.lajolla@kiu.as> 0.9.9
 - Stockfish upgrade v6->v7
 - New feature to be able to see opening hints on board
 - Italian translation by 247
 - Norwegian bokmål translation by Frank Paul Silye
+- Fixed issue 22, https://github.com/Rikujolla/shakkikello/issues/22
 
 * Tue Mar 31 2026 Riku Lahtinen <rikul.lajolla@kiu.as> 0.9.8
 - Stockfish upgrade v5->v6
@@ -43,7 +51,7 @@
 - Fixed enpassant issue 15, https://github.com/Rikujolla/shakkikello/issues/15
 - Updated German translation
 
-* Sat Dec 02 2025 Riku Lahtinen <rikul.lajolla@kiu.as> 0.9.0
+* Tue Dec 02 2025 Riku Lahtinen <rikul.lajolla@kiu.as> 0.9.0
 - Enhancing logic when checking moves after the game
 - Fixed castling board update issue 10, https://github.com/Rikujolla/shakkikello/issues/10
 - Fixed enpassant issue 11, https://github.com/Rikujolla/shakkikello/issues/11

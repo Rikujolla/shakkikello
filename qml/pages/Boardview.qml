@@ -136,10 +136,22 @@ Page {
                         pageStack.replace(Qt.resolvedUrl("Boardview.qml"))
                     }
                     else if (!tilat.pelialkoi) {
-                        Myfunks.startGame()
+                        //Myfunks.startGame()
+                        //console.log(openingMode)
                         if (openingMode == 1 || openingMode == 2 || openingMode == 3) {
                             Myops.inOpenings("No moves yet");
                         }
+                        else if (openingMode == 4) {
+                            // Adding recent game to openings
+                            Mytab.fillRecentGameToOpening();
+                            if (printlogs) {console.log(openingGameMoves)}
+                            Myops.inOpenings("No moves yet");
+                            //Myfunks.startGame()
+                        }
+                        Myfunks.startGame()
+                        //Myops.inOpenings("No moves yet");
+                        //Myfunks.startGame()
+                        Mytab.clearRecent()
                     }
                     else if (tilat.juoksee) {
                         Myfunks.pauseGame()
@@ -443,7 +455,7 @@ Page {
                     {name:"King's Indian Defence", eco:"E70",  //Kesken
                         moves:"d2d4g8f6c2c4g7g6"},
                     {name:"King's Indian Defence, Sämisch Variation", eco:"E80",  //Kesken
-                        moves:"d2d4g8f6c2c4g7g6c1c3f8g7e2e4d7d6f2f3"},
+                        moves:"d2d4g8f6c2c4g7g6b1c3f8g7e2e4d7d6f2f3"},
                     {name:"King's Indian Defence", eco:"E90",  //Kesken
                         moves:"d2d4g8f6c2c4g7g6"},
                     {name:"King's Indian, Classical Variation", eco:"E92",
@@ -462,7 +474,9 @@ Page {
                     {name:"Riku test 6", eco:"R06", //White promotion
                         moves:"h2h4a7a5h4h5a5a4h5h6a4a3h6g7a3b2"},
                     {name:"Riku test 7", eco:"R07", //White promotion, to test Stockfish to promote Knight
-                        moves:"h2h3e7e6h3h4d7d6h4h5e8e7h5h6c8d7g2g3d7e8f2f3e7d7e2e3g8e7d2d3b8c6c2c3a8c8h6g7h7h6b2b3h8h7"}
+                        moves:"h2h3e7e6h3h4d7d6h4h5e8e7h5h6c8d7g2g3d7e8f2f3e7d7e2e3g8e7d2d3b8c6c2c3a8c8h6g7h7h6b2b3h8h7"},
+                    {name:"Riku test 8", eco:"R08", //Black game stopped after opening in Stockfishgame
+                        moves:"e2e4d7d6d2d4e7e5c2c4c7c5b2b4"}
                 ]
             }
 
@@ -1060,6 +1074,7 @@ Page {
                         test_state[toIndex].recmove = opsi.movesTotal;
                         galeryModel.set(fromIndex,{"recmove":opsi.movesTotal});
                         galeryModel.set(toIndex,{"recmove":opsi.movesTotal});
+                        if(printlogs) {console.log("chess checker")}
                     }
                 }
             }
@@ -1073,7 +1088,8 @@ Page {
                 repeat: false
                 onTriggered: {
                     if (opsi.openingPossible) {
-                        // To send previous move to stockfish bedore new one
+                        if (printlogs) {console.log("Blackopening", opsi.openingPossible)}
+                        // To send previous move to stockfish before new one
                         hopo.innio();
                         var _moreThanFour = opsi.openingSelected.slice(4*opsi.movesTotal + opsi.promotionsIncluded +4,4*opsi.movesTotal + opsi.promotionsIncluded+5)
                         var _sixthLetter = opsi.openingSelected.slice(4*opsi.movesTotal + opsi.promotionsIncluded +5,4*opsi.movesTotal + opsi.promotionsIncluded+6)
@@ -1086,12 +1102,12 @@ Page {
                         hopo.innio();
                     }
                     else {
-                        //if (upperMessage == messages[0].msg || upperMessage == "") {hopo.inni()} else {hopo.deletio()};
-                        if (tilat.peliloppui) {hopo.deletio()} else {hopo.inni()};
+                        if (!tilat.peliloppui && (upperMessage == messages[0].msg || upperMessage == "")) {hopo.inni()} else {hopo.deletio()};
+                        //if (tilat.peliloppui) {hopo.deletio()} else {hopo.inni()};
                     }
                     feniBlackReady = false;
                     feniBlackReady2 = true;
-                    blackTimer.start()
+                    if (!tilat.peliloppui && (upperMessage == messages[0].msg || upperMessage == "")) {blackTimer.start()}
                 }
             }
 
@@ -1141,19 +1157,19 @@ Page {
                             }
                             hopo.innio()
                         }
-                        else if (openingMode == 3) {
+                        else if (openingMode == 3 || openingMode == 4) {
                             hopo.test = openingGameMoves.slice(0,4)
                             hopo.innio()
                         }
                     }
 
                     else {
-                        //if (upperMessage == messages[0].msg || upperMessage == "") {hopo.inni()} else {hopo.deletio()};
-                        if (tilat.peliloppui) {hopo.deletio()} else {hopo.inni()};
+                        if (!tilat.peliloppui && (upperMessage == messages[0].msg || upperMessage == "")) {hopo.inni()} else {hopo.deletio()};
+                        //if (tilat.peliloppui) {hopo.deletio()} else {hopo.inni()};
                     }
                     feniWhiteReady = false;
                     feniWhiteReady2 = true;
-                    whiteTimer.start()
+                    if (!tilat.peliloppui && (upperMessage == messages[0].msg || upperMessage == "")) {whiteTimer.start()}
                 }
             }
 
@@ -1165,12 +1181,16 @@ Page {
                 running: playMode == "stockfish"&& feniBlackReady2 && isMyStart && Qt.application.active;
                 repeat: false
                 onTriggered: {
-                    if (!opsi.openingPossible) {
+                    if (!opsi.openingPossible && !tilat.peliloppui) {
                         // Getting move from Stockfish
                         hopo.outti();
+                        if (printlogs) {console.log("Stockfishmove")}
                     }
                     // Getting fromIndex and toIndex of a Stockfish move
-                    Myfunks.fenToGRID()
+                    if (!tilat.peliloppui){
+                        if (printlogs) {console.log("Black", hopo.test, fromIndex)}
+                        Myfunks.fenToGRID()
+                        if (printlogs) {console.log("Black", hopo.test, fromIndex)}
 
                     movedPieces.set(0,{"color":galeryModel.get(fromIndex).color, "piece":galeryModel.get(fromIndex).piece, "indeksos":fromIndex})
                     movedPieces.set(1,{"color":galeryModel.get(toIndex).color, "piece":galeryModel.get(toIndex).piece, "indeksos":toIndex})
@@ -1271,7 +1291,7 @@ Page {
                     vuoro.vaihdaValkealle();
                     movesDone = movesDone + opsi.recentMove;
                     opsi.movesTotal++;
-                    if (openingMode == 1 || openingMode == 2 || openingMode == 3) {
+                    if (openingMode == 1 || openingMode == 2 || openingMode == 3 || openingMode == 4) {
                         Myops.inOpenings(opsi.recentMove);
                     }
                     galeryModel.set(fromIndex,{"recmove":opsi.movesTotal});
@@ -1283,6 +1303,7 @@ Page {
                     Myfunks.isInMate(tilat.valko, feniWkingInd, feniBkingInd, current_state)
                     Myfunks.recordMove();
                 }
+            }
             }
 
             ///
@@ -1299,12 +1320,15 @@ Page {
                     if (stockfishFirstmove == true) {
                         stockfishFirstmove = false
                     }
-                    else if (!opsi.openingPossible) {
+                    else if (!opsi.openingPossible && !tilat.peliloppui) {
                         // Getting move from Stockfish
                         hopo.outti();
                     }
                     // Getting fromIndex and toIndex of a Stockfish move
+                    if (!tilat.peliloppui){
+                        if (printlogs) {console.log("White", hopo.test, fromIndex)}
                     Myfunks.fenToGRID()
+                        if (printlogs) {console.log("White", hopo.test, fromIndex)}
 
 
                     movedPieces.set(0,{"color":galeryModel.get(fromIndex).color, "piece":galeryModel.get(fromIndex).piece, "indeksos":fromIndex})
@@ -1404,7 +1428,7 @@ Page {
                     vuoro.vaihdaMustalle();
                     movesDone = movesDone + opsi.recentMove;
                     opsi.movesTotal++;
-                    if (openingMode == 1 || openingMode == 2 || openingMode == 3) {
+                    if (openingMode == 1 || openingMode == 2 || openingMode == 3 || openingMode == 4) {
                         Myops.inOpenings(opsi.recentMove);
                     }
                     galeryModel.set(fromIndex,{"recmove":opsi.movesTotal});
@@ -1415,6 +1439,7 @@ Page {
                     Myfunks.isInMate(tilat.valko, feniWkingInd, feniBkingInd, current_state)
                     Myfunks.recordMove();
                 }
+            }
             }
 
             /*Timer {
@@ -1586,7 +1611,7 @@ Page {
             Component.onCompleted: {
                 aloitapause = qsTr("Start")
                 kripti.lisaa()
-                Mytab.clearRecent()
+                //Mytab.clearRecent()
                 movesDone = ""
                 whiteCaptured.clear()
                 blackCaptured.clear()

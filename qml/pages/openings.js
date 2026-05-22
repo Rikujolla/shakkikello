@@ -6,12 +6,14 @@
 
 
 function inOpenings(recMove) {
+    if (printlogs){console.log(recMove, recMove.length)}
     // Removing old openinghints from board
     for (var i=0;i<64; i++){
         galeryModel.set(i,{"openingop": 0});
     }
-
-    // Promotion evaluation to help find if move is 5 letters
+    // Setting opsi.openingPossible false as a default
+    opsi.openingPossible = false;
+    // Promotion evaluation to help find, if move is 5 letters
     if (recMove.length == 5){
         opsi.promotionsIncluded = opsi.promotionsIncluded + 1
     }
@@ -20,20 +22,34 @@ function inOpenings(recMove) {
 
     // The loop finds the possible moves to selOpenings array
     // If opening still valid, no change is evaluated
+    //console.log("opening selected", opsi.openingSelected)
     var nextMoveinOpening
     if (opsi.openingSelected.slice(0,_moveLength) == movesDone
             && opsi.openingSelected.slice(_moveLength,_moveLength+1) !== "") {
+        if (printlogs) {console.log("Opening still valid", opsi.openingSelected.slice(0,_moveLength), openingGameMoves.slice(4*_moveLength,_moveLength+1))}
+        opsi.openingPossible = true;
     }
-    // Searching valid opening
-    else if (openingMode == 3){
+    // Searching valid opening from saved or recent game
+    else if (openingMode == 3 || openingMode == 4){
         if (openingGameMoves.slice(0,_moveLength) == movesDone
                 && openingGameMoves.slice(4*_moveLength,_moveLength+1) !== "") {
-            opsi.openingSelected = openingGameMoves;
+            // First removing potential space character from the end of the string
+            if (openingGameMoves.slice(openingGameMoves.length-1, openingGameMoves.length) == " "){
+                opsi.openingSelected = openingGameMoves.slice(0,openingGameMoves.length-1);
+                if (printlogs) {console.log("The opening repaired by removing the space character from the end")}
+            }
+            else {
+                opsi.openingSelected = openingGameMoves;
+                if (printlogs) {console.log("No need to trim the opening.")}
+            }
+            //opsi.openingSelected = openingGameMoves;
             opsi.openingPossible = true;
+            if (printlogs) {console.log("Found valid opening from saved or recent game", openingGameMoves, openingGameMoves.slice(4*_moveLength,_moveLength+1))}
         }
         else  {
             opsi.openingSelected = "";
             opsi.openingPossible = false;
+            if (printlogs) {console.log("Opening from saved or recent game not any more valid")}
         }
     }
 
@@ -42,13 +58,15 @@ function inOpenings(recMove) {
             opsi.openingCompare = opsi.openings[i].moves;
             if (opsi.openingCompare.slice(0,_moveLength) == movesDone
                     && opsi.openingCompare.slice(_moveLength,_moveLength+1) !== "") {
+                // Creating random opening
                 if (openingMode == 1) {
                     opsi.selOpenings.push(opsi.openings[i].moves);
                     //console.log("Possible opening", opsi.openings[i].eco);
                 }
+                // Selecting predefined opening
                 else if (openingMode == 2 && opsi.openings[i].eco == openingECO) {
                     opsi.selOpenings.push(opsi.openings[i].moves);
-                    //console.log("ECO opening", opsi.openings[i].eco);
+                    if (printlogs) {console.log("Found ECO opening", opsi.openings[i].eco)};
                 }
             }
             else {
@@ -67,16 +85,16 @@ function inOpenings(recMove) {
             opsi.openingSelected = "";
             opsi.openingPossible = false;
         }
-        console.log("Selected opening", opsi.openingSelected)
+        if (printlogs) {console.log("Selected opening", opsi.openingSelected)}
     }
     //Next code marks the next move in the opening
     nextMoveinOpening = opsi.openingSelected.slice(_moveLength,_moveLength+4)
     if (nextMoveinOpening.length >3){
         hintToGRID(nextMoveinOpening)
-        //console.log("Selected opening test", opsi.openingSelected)
+        if (printlogs) {console.log("Selected opening test", opsi.openingSelected)}
     }
     else {
-        //console.log("Opening played", opsi.openingPossible)
+        if (printlogs) {console.log("Opening played, giving false", opsi.openingPossible)}
     }
 
 }

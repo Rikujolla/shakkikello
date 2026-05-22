@@ -160,44 +160,44 @@
     <name>Clockview</name>
     <message>
         <source>Black´s turn</source>
-        <translation>Au tour des Noirs</translation>
-    </message>
-    <message>
-        <source>White´s turn</source>
-        <translation>Au tour des Blancs</translation>
-    </message>
-    <message>
-        <source>Pause</source>
-        <translation>Pause</translation>
-    </message>
-    <message>
-        <source>Continue</source>
-        <translation>Reprendre</translation>
-    </message>
-    <message>
-        <source>Reset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Settings</source>
-        <translation>Paramètres</translation>
+        <source>White´s turn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation type="unfinished">Pause</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation type="unfinished">Reprendre</translation>
     </message>
     <message>
         <source>Chess clock</source>
-        <translation>Pendule</translation>
+        <translation type="unfinished">Pendule</translation>
     </message>
     <message>
         <source>min:s</source>
         <extracomment>Minutes:seconds</extracomment>
-        <translation>min:sec</translation>
+        <translation type="unfinished">min:sec</translation>
     </message>
     <message>
         <source>White´s clock</source>
-        <translation>Décompte des Blancs</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation type="unfinished">Réinitialiser</translation>
     </message>
     <message>
         <source>Black´s clock</source>
-        <translation>Décompte des Noirs</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation type="unfinished">Lancer une partie</translation>
     </message>
 </context>
 <context>
@@ -515,6 +515,10 @@
         <source>Show move hints in Stockfish game</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Recent game</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Settings_dialog_personal_art</name>
@@ -554,12 +558,12 @@
 <context>
     <name>funktiot</name>
     <message>
-        <source>Reset</source>
-        <translation>Réinitialisation</translation>
-    </message>
-    <message>
         <source>New game</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation type="unfinished">Réinitialiser</translation>
     </message>
 </context>
 <context>

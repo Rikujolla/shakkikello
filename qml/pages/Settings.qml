@@ -348,6 +348,11 @@ Page {
                                 pageStack.push(Qt.resolvedUrl("GameSelector.qml"));
                             }
                         }
+                        MenuItem {
+                            text:qsTr("Recent game")
+                            onClicked: {sets.indexUpdater = true;
+                            }
+                        }
                     }
                 }
                 TextField {
@@ -360,7 +365,7 @@ Page {
                     //validator: RegExpValidator { regExp: /^([A-E])([0-9])([0-9])$/ }
                     //validator: RegExpValidator { regExp: /^([A-E])([0-9])([0])$/ }
                     //validator: RegExpValidator { regExp: /^((([A-E])([0-9])([0]))|((A)([0-3])([0-9])))$/ }
-                    validator: RegExpValidator { regExp: /^((([A-E])([0-9])([0]))|((A)([0-6])([0-9]))||((R)([0])([1-7])))$/ }
+                    validator: RegExpValidator { regExp: /^((([A-E])([0-9])([0]))|((A)([0-6])([0-9]))||((R)([0])([1-8])))$/ }
                     color: errorHighlight? "red" : Theme.primaryColor
                     inputMethodHints: Qt.ImhNoPredictiveText
                     EnterKey.enabled: !errorHighlight
@@ -393,7 +398,7 @@ Page {
             TextSwitch {
                 id:helpOpeningSwitch
                 text:qsTr("Show opening moves")
-                visible:openingMode == 0 || openingMode == 2 || openingMode == 3
+                visible:openingMode == 0 || openingMode == 2 || openingMode == 3 || openingMode == 4
                 checked:assistOpeningMode
                 automaticCheck:false
                 onClicked:{

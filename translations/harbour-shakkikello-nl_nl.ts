@@ -175,14 +175,6 @@
         <translation>Doorgaan</translation>
     </message>
     <message>
-        <source>Reset</source>
-        <translation>Herstellen</translation>
-    </message>
-    <message>
-        <source>Settings</source>
-        <translation>Instellingen</translation>
-    </message>
-    <message>
         <source>Chess clock</source>
         <translation>Schaakklok</translation>
     </message>
@@ -196,8 +188,16 @@
         <translation>Klok van Wit</translation>
     </message>
     <message>
+        <source>Reset</source>
+        <translation>Herstellen</translation>
+    </message>
+    <message>
         <source>Black´s clock</source>
         <translation>Klok van Zwart</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Starten</translation>
     </message>
 </context>
 <context>
@@ -514,6 +514,10 @@
     <message>
         <source>Show move hints in Stockfish game</source>
         <translation>Suggesties omtrent zetten tonen in Stockfish-spellen</translation>
+    </message>
+    <message>
+        <source>Recent game</source>
+        <translation>Recent spel</translation>
     </message>
 </context>
 <context>

@@ -93,7 +93,7 @@ function saveGameDB() {
                     var tagPairs = ""
                     if (rt.rows.length>0) {
                         var indX = rt.rows.item(rt.rows.length-1).gameid + 1;
-                        console.log(rt.rows.item(rt.rows.length-1).gameid, rt.rows.item(0).tagpairs, rt.rows.length-1, rt.rows.length)
+                        if (printlogs) {console.log(rt.rows.item(rt.rows.length-1).gameid, rt.rows.item(0).tagpairs, rt.rows.length-1, rt.rows.length)}
                     }
                     else {
                         indX = 1
@@ -109,7 +109,13 @@ function saveGameDB() {
 
                         // Filling movetext
                         for(i = 7; i < rs.rows.length; i++) {
-                            moveChain += rs.rows.item(i).stockwhite + rs.rows.item(i).stockblack
+                            if (rs.rows.item(i).stockblack == " ") {
+                            moveChain += rs.rows.item(i).stockwhite
+                            }
+                            else {
+                                moveChain += rs.rows.item(i).stockwhite + rs.rows.item(i).stockblack
+                            }
+
                             tx.executeSql('INSERT INTO Moves VALUES(?, ?, ?, ?, ?, ?, ?, ?)', [ indX, i-6, rs.rows.item(i).stockwhite, rs.rows.item(i).stockblack, '', '', '', '' ]);
                         }
                         tx.executeSql('INSERT INTO Gameinfo VALUES(?, ?, ?, ?)', [ indX, 'Noname ' + (indX), tagPairs, moveChain ]);

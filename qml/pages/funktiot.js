@@ -77,10 +77,11 @@ function gridToFEN(fromInd, toInd) {
 }
 
 /////////////////////////////////////////////////////////
-// this function transforms FEN notation to grid-notation
+// This function transforms FEN notation to grid-notation
 /////////////////////////////////////////////////////////
 
 function fenToGRID() {
+    if (printlogs) {console.log("FenToGrid hopo.test", hopo.test)}
     opsi.recentMove = hopo.test;
     var stringHelper = hopo.test.slice(0,1);
     switch (stringHelper) {
@@ -399,8 +400,9 @@ function doMove() {
     opsi.recentMove = hopo.test; //only effective for stockfish game
     movesDone = movesDone + opsi.recentMove;  // Maybe needed in future
     opsi.movesTotal++;
-    if (openingMode == 1 || openingMode == 2 || openingMode == 3) {
+    if (openingMode == 1 || openingMode == 2 || openingMode == 3 || openingMode == 4) {
         Myops.inOpenings(opsi.recentMove);
+        if (printlogs) {console.log("From DoMove to inopenings", opsi.recentMove)}
     }
     current_state = JSON.parse(JSON.stringify(test_state)); //Record next state to vector
     movesNoScanned = opsi.movesTotal;
@@ -595,6 +597,7 @@ function isInMate(_turn_white, _w_king_index, _b_king_index, _current_state) {
         lowerMessage = "";
         upperMessage = "";
     }
+    matetestDone = true;
 }
 
 
@@ -872,13 +875,26 @@ function continueGame () {
             gridToFEN(allMoves.get(i).movedFrom, allMoves.get(i).capturedTo)
             if (i=== movesNoScanned && i%2 === 1 && isMyStart) {
                 //if (upperMessage == messages[0].msg || upperMessage == "") {hopo.inni()} else {hopo.deletio()};
-                if (tilat.peliloppui) {hopo.deletio()} else {hopo.inni()};
-                blackTimer.start()
+                if (!tilat.peliloppui && (upperMessage == messages[0].msg || upperMessage == "")) {
+                    hopo.inni()
+                    blackTimer.start()
+                } else {
+                    whiteTimer.stop()
+                    blackTimer.stop()
+                    hopo.deletio()
+                };
+                //blackTimer.start()
             }
             else if (i=== movesNoScanned && i%2 === 0 && !isMyStart) {
                 //if (upperMessage == messages[0].msg || upperMessage == "") {hopo.inni()} else {hopo.deletio()};
-                if (tilat.peliloppui) {hopo.deletio()} else {hopo.inni()};
-                whiteTimer.start()
+                if (!tilat.peliloppui && (upperMessage == messages[0].msg || upperMessage == "")) {
+                    hopo.inni()
+                    whiteTimer.start()
+                } else {
+                    whiteTimer.stop()
+                    blackTimer.stop()
+                    hopo.deletio()};
+                //whiteTimer.start()
             }
             else {
                 hopo.innio();

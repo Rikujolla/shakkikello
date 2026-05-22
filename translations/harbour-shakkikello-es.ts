@@ -160,11 +160,11 @@
     <name>Clockview</name>
     <message>
         <source>Black´s turn</source>
-        <translation type="unfinished">Turno del negro</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>White´s turn</source>
-        <translation type="unfinished">Turno del blanco</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Pause</source>
@@ -173,14 +173,6 @@
     <message>
         <source>Continue</source>
         <translation type="unfinished">Continuar</translation>
-    </message>
-    <message>
-        <source>Reset</source>
-        <translation type="unfinished">Reiniciar</translation>
-    </message>
-    <message>
-        <source>Settings</source>
-        <translation type="unfinished">Ajustes</translation>
     </message>
     <message>
         <source>Chess clock</source>
@@ -193,11 +185,19 @@
     </message>
     <message>
         <source>White´s clock</source>
-        <translation type="unfinished">Reloj del blanco</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation type="unfinished">Reiniciar</translation>
     </message>
     <message>
         <source>Black´s clock</source>
-        <translation type="unfinished">Reloj del negro</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation type="unfinished">Iniciar</translation>
     </message>
 </context>
 <context>
@@ -515,6 +515,10 @@
         <source>Show move hints in Stockfish game</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Recent game</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Settings_dialog_personal_art</name>
@@ -554,12 +558,12 @@
 <context>
     <name>funktiot</name>
     <message>
-        <source>Reset</source>
-        <translation type="unfinished">Reiniciar</translation>
-    </message>
-    <message>
         <source>New game</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation type="unfinished">Reiniciar</translation>
     </message>
 </context>
 <context>

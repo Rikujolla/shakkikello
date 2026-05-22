@@ -82,7 +82,7 @@
     </message>
     <message>
         <source>Copyright (c) 2015-2026, Riku Lahtinen</source>
-        <translation type="unfinished">Copyright (c) 2015, Riku Lahtinen {2015-2026,?}</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Norwegian bokmål (Frank Paul Silye)</source>
@@ -90,7 +90,7 @@
     </message>
     <message>
         <source>Stockfish engine, v7 (stockfishchess.org)</source>
-        <translation type="unfinished">Motore Stockfish, v6 (stockfishchess.org) {7 ?}</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -175,14 +175,6 @@
         <translation>Continua</translation>
     </message>
     <message>
-        <source>Reset</source>
-        <translation>Ricomincia</translation>
-    </message>
-    <message>
-        <source>Settings</source>
-        <translation>Impostazioni</translation>
-    </message>
-    <message>
         <source>Chess clock</source>
         <translation>Orologio scacchi</translation>
     </message>
@@ -196,8 +188,16 @@
         <translation>Orologio dei bianchi</translation>
     </message>
     <message>
+        <source>Reset</source>
+        <translation>Ricomincia</translation>
+    </message>
+    <message>
         <source>Black´s clock</source>
         <translation>Orologio dei neri</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -515,6 +515,10 @@
         <source>Show move hints in Stockfish game</source>
         <translation>Mostra suggerimenti nella partita con Stockfish</translation>
     </message>
+    <message>
+        <source>Recent game</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Settings_dialog_personal_art</name>
@@ -554,12 +558,12 @@
 <context>
     <name>funktiot</name>
     <message>
-        <source>Reset</source>
-        <translation>Ricomincia</translation>
-    </message>
-    <message>
         <source>New game</source>
         <translation>Nuovo gioco</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Ricomincia</translation>
     </message>
 </context>
 <context>

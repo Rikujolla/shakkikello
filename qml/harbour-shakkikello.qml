@@ -46,7 +46,7 @@ ApplicationWindow
     property int countDirInt: 0 // For combo box index, related to countDirDown, 0 Downwards
     property string countDirName: qsTr("Downwards")
     property string playMode : "stockfish"
-    property int openingMode: 0 // 0 Stockfish, 1 Random, 2 ECO, 3 Saved game
+    property int openingMode: 0 // 0 Stockfish, 1 Random, 2 ECO, 3 Saved game, 4 Recent game
     property string openingECO: "E00" // Used for fixed opening
     property string openingGame  //Selected gameid
     property string openingGameMoves: "e2e4" //Contains the moves of the selected game
@@ -68,7 +68,9 @@ ApplicationWindow
     property int portFixed:0 // Selects if port is random or fixed, default is random
     property int myPort // myIPport
     property int oppPort // Opponent's IPport
-    property bool printlogs : true //During testing the app
+    // For app testing, if this is true for release, I have forgotten something :(
+    property bool printlogs : false //During testing the app the value is true
+    property bool matetestDone: false
 
     ListModel {
         id: listix
